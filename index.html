@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreya - Physics Paper 2026 ⚡</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Baloo+2:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #FFD700;
+    --orange: #FF6B35;
+    --pink: #FF4D88;
+    --deep: #0D0B1E;
+    --mid: #1A1535;
+    --accent: #7B2FFF;
+    --cyan: #00F5FF;
+    --white: #F8F4FF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    font-family: 'Baloo 2', cursive;
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--gold);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+    transition: transform 0.1s;
+  }
+  .cursor-trail {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  /* ========== HERO ========== */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,47,255,0.3) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--pink));
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeSlideDown 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--orange), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeSlideDown 1s 0.3s ease forwards;
+    opacity: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: var(--cyan);
+    animation: fadeSlideDown 1s 0.6s ease forwards;
+    opacity: 0;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 30px rgba(0,245,255,0.5);
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: rgba(248,244,255,0.7);
+    animation: fadeSlideDown 1s 0.9s ease forwards;
+    opacity: 0;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--accent), var(--pink));
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    animation: fadeSlideDown 1s 1.2s ease forwards;
+    opacity: 0;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(123,47,255,0.5);
+    border: none;
+    z-index: 10;
+    pointer-events: all;
+  }
+  .hero-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 60px rgba(123,47,255,0.9);
+  }
+  .hero-btn:active {
+    transform: scale(0.97);
+  }
+
+  .particles-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: float-particle var(--dur, 6s) var(--delay, 0s) ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes float-particle {
+    0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint span {
+    font-size: 1.5rem;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+
+  /* ========== SECTION SHARED ========== */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+  }
+  .section-title.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .section-title span {
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ========== TOPICS SECTION ========== */
+  #topics {
+    background: linear-gradient(180deg, var(--deep) 0%, var(--mid) 100%);
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .topic-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 1.8rem;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gradient, linear-gradient(135deg, var(--accent), var(--pink)));
+  }
+  .topic-card:hover {
+    transform: translateY(-8px) !important;
+    border-color: rgba(123,47,255,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .topic-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .topic-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .topic-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--gold);
+  }
+  .topic-desc { font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .topic-marks {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    background: rgba(255,215,0,0.15);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ========== TIPS SECTION ========== */
+  #tips {
+    background: var(--mid);
+  }
+
+  .tips-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    background: rgba(0,245,255,0.05);
+    border: 1px solid rgba(0,245,255,0.15);
+    border-radius: 16px;
+    padding: 1.5rem;
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.6s ease;
+  }
+  .tip-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .tip-item:hover {
+    background: rgba(0,245,255,0.1);
+    transform: translateX(8px) !important;
+  }
+  .tip-num {
+    min-width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--cyan), var(--accent));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--deep);
+    flex-shrink: 0;
+  }
+  .tip-text { font-size: 1rem; line-height: 1.7; }
+  .tip-text strong { color: var(--cyan); }
+
+  /* ========== MOTIVATIONAL SECTION ========== */
+  #motivation {
+    background: linear-gradient(135deg, #0D0B1E, #1A0A2E, #0D1A2E);
+    text-align: center;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quote-box {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    padding: 3rem;
+    background: rgba(255,255,255,0.04);
+    border-radius: 30px;
+    border: 1px solid rgba(255,215,0,0.2);
+    position: relative;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.8s ease;
+  }
+  .quote-box.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .quote-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: rgba(255,215,0,0.1);
+    position: absolute;
+    top: -1rem; left: 1rem;
+    line-height: 1;
+  }
+  .letter-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--pink);
+    margin-bottom: 1rem;
+    display: block;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 20px rgba(255,77,136,0.5);
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--white);
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  .energy-bar-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    opacity: 0;
+    transition: all 0.8s 0.3s ease;
+  }
+  .energy-bar-container.visible { opacity: 1; }
+  .energy-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .energy-bar {
+    height: 14px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .energy-fill {
+    height: 100%;
+    border-radius: 10px;
+    width: 0;
+    transition: width 2s ease;
+  }
+
+  /* ========== FORMULA SECTION ========== */
+  #formulas {
+    background: var(--deep);
+  }
+
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .formula-card {
+    background: rgba(123,47,255,0.08);
+    border: 1px solid rgba(123,47,255,0.25);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.5s ease;
+    cursor: none;
+  }
+  .formula-card.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .formula-card:hover {
+    background: rgba(123,47,255,0.2);
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 30px rgba(123,47,255,0.4);
+  }
+  .formula-eq {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .formula-name { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+  /* ========== SURPRISE SECTION (scroll reveal) ========== */
+  #surprise {
+    background: linear-gradient(135deg, #1A0533, #0D1A2E, #1A1535);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .surprise-content {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1s ease;
+  }
+  .surprise-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .big-emoji {
+    font-size: 5rem;
+    animation: wiggle 1s ease-in-out infinite;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .surprise-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    background: linear-gradient(135deg, var(--pink), var(--gold), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    animation: hue-rotate 4s linear infinite;
+  }
+  @keyframes hue-rotate {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  .surprise-msg {
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .confetti-burst {
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    opacity: 0;
+    animation: confetti-fall var(--dur, 4s) var(--delay, 0s) ease-in infinite;
+    border-radius: 2px;
+  }
+  @keyframes confetti-fall {
+    0% { opacity: 1; top: -5%; transform: translateX(0) rotate(0deg); }
+    100% { opacity: 0; top: 105%; transform: translateX(var(--drift, 50px)) rotate(720deg); }
+  }
+
+  /* Firework button */
+  .firework-btn {
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    border: none;
+    border-radius: 50px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(255,77,136,0.4);
+    pointer-events: all;
+    z-index: 10;
+    position: relative;
+  }
+  .firework-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 60px rgba(255,77,136,0.7);
+  }
+
+  /* Fireworks canvas */
+  #fireworks-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--deep);
+    text-align: center;
+    padding: 2rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    z-index: 1;
+    position: relative;
+  }
+  footer span { color: var(--pink); }
+
+  /* Floating physics icons */
+  .floating-icons {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .float-icon {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.06;
+    animation: float-around var(--dur, 20s) var(--delay, 0s) linear infinite;
+  }
+  @keyframes float-around {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-200px) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks-canvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating Physics Icons -->
+<div class="floating-icons" id="floatingIcons"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="particles-container" id="particles"></div>
+  
+  <div class="badge">✨ CBSE Board 2026 ✨</div>
+  <h1 class="hero-title">Physics<br>Paper</h1>
+  <div class="hero-name">Shreya ke liye 💫</div>
+  <p class="hero-sub">Tumne itni mehnat ki hai — aaj sirf ek kaam karna hai:<br><strong>Apna best dena!</strong> 🚀</p>
+  <button class="hero-btn" id="heroBtn">Chalo Shuru Karte Hain ⚡</button>
+  
+  <div class="scroll-hint">
+    <span>↓</span>
+    scroll karo
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section id="topics">
+  <h2 class="section-title"><span>Important Chapters</span> 📚</h2>
+  <div class="topics-grid" id="topicsGrid"></div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <h2 class="section-title"><span>Exam Tips</span> 💡</h2>
+  <div class="tips-container" id="tipsContainer"></div>
+</section>
+
+<!-- FORMULAS -->
+<section id="formulas">
+  <h2 class="section-title"><span>Key Formulas</span> 🧮</h2>
+  <div class="formula-grid" id="formulaGrid"></div>
+</section>
+
+<!-- MOTIVATION -->
+<section id="motivation">
+  <div class="quote-box" id="quoteBox">
+    <div class="letter-label">💌 Tumhare liye...</div>
+    <p class="quote-text">Aaj ka din tumhara hai. Itne dino ki neend uda ke, itni ratein jaga ke, itne pages padh ke — yeh sab aaj rang laane wala hai. Paper dekhte hi ghabrana mat, kyunki jo tumhare andar hai woh kisi bhi question se bada hai. Har formula jo tumne likha, har chapter jo tumne samjha — woh sab tumhare saath hai aaj us hall mein. Bas ek baar apne aap pe trust karo, jaise hum sab karte hain. Tum ready ho — pehle se thi, aaj sirf prove karna hai. 🌟</p>
+  </div>
+  <div class="energy-bar-container" id="energyBars">
+    <div class="energy-label"><span>💪 Confidence Level</span><span>95%</span></div>
+    <div class="energy-bar"><div class="energy-fill" id="conf" style="background: linear-gradient(90deg, #7B2FFF, #FF4D88); width:0%"></div></div>
+    
+    <div class="energy-label"><span>🧠 Preparation</span><span>98%</span></div>
+    <div class="energy-bar"><div class="energy-fill" id="prep" style="background: linear-gradient(90deg, #00F5FF, #7B2FFF); width:0%"></div></div>
+    
+    <div class="energy-label"><span>⭐ Will to Ace It</span><span>100%</span></div>
+    <div class="energy-bar"><div class="energy-fill" id="will" style="background: linear-gradient(90deg, #FFD700, #FF6B35); width:0%"></div></div>
+  </div>
+</section>
+
+<!-- SURPRISE (scroll reveal) -->
+<section id="surprise">
+  <div class="confetti-burst" id="confettiBurst"></div>
+  <div class="surprise-content" id="surpriseContent">
+    <span class="big-emoji">🎊</span>
+    <h2 class="surprise-title">Shreya, Tum Champion Ho!</h2>
+    <p class="surprise-msg">
+      Yeh paper? Sirf ek formality hai! 😎<br>
+      Tumhara dimag, tumhari mehnat, tumhara junoon —<br>
+      sab aaj full force mein hain.<br><br>
+      <strong style="color: var(--gold); font-size: 1.4rem;">100 marks confirm! 🌟</strong>
+    </p>
+    <button class="firework-btn" onclick="launchFireworks()">
+      🎆 Celebrate karo — Pehle se! 🎆
+    </button>
+  </div>
+</section>
+
+<footer>
+  Made with <span>❤️</span> sirf Shreya ke liye — Aaj tum duniya jeetne wali ho! 🌏✨
+</footer>
+
+<script>
+// ---- Cursor ----
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  setTimeout(() => {
+    trail.style.left = mx + 'px';
+    trail.style.top = my + 'px';
+  }, 100);
+});
+
+// ---- Stars ----
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 150; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 3 + 1;
+  s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;animation-delay:${Math.random()*3}s`;
+  starsEl.appendChild(s);
+}
+
+// ---- Floating Icons ----
+const physicsEmojis = ['⚡','🔭','🧲','⚗️','🔬','🌊','💡','🛸','🪐','🌡️','🧪','⚛️'];
+const floatContainer = document.getElementById('floatingIcons');
+for (let i = 0; i < 20; i++) {
+  const d = document.createElement('div');
+  d.className = 'float-icon';
+  d.textContent = physicsEmojis[i % physicsEmojis.length];
+  d.style.cssText = `left:${Math.random()*100}%;--dur:${15+Math.random()*20}s;--delay:${Math.random()*15}s`;
+  floatContainer.appendChild(d);
+}
+
+// ---- Particles in Hero ----
+const particleSymbols = ['⚡','✨','🌟','💫','⭐','🔥','💥','🎇'];
+const pc = document.getElementById('particles');
+for (let i = 0; i < 15; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.textContent = particleSymbols[i % particleSymbols.length];
+  p.style.cssText = `left:${Math.random()*100}%;--dur:${5+Math.random()*8}s;--delay:${Math.random()*5}s`;
+  pc.appendChild(p);
+}
+
+// ---- Topics Data ----
+const topics = [
+  { icon: '⚡', name: 'Electric Charges & Fields', desc: 'Coulomb\'s law, electric field, Gauss\'s theorem — yeh sab important hain!', marks: '~10 marks', gradient: 'linear-gradient(135deg, #7B2FFF, #FF4D88)' },
+  { icon: '🔋', name: 'Electrostatic Potential', desc: 'Capacitors, potential energy, conductors & dielectrics ke questions.', marks: '~8 marks', gradient: 'linear-gradient(135deg, #FF6B35, #FFD700)' },
+  { icon: '🌊', name: 'Current Electricity', desc: 'Ohm\'s law, Kirchhoff\'s laws, Wheatstone bridge — numericals pakke karo!', marks: '~12 marks', gradient: 'linear-gradient(135deg, #00F5FF, #7B2FFF)' },
+  { icon: '🧲', name: 'Magnetic Effects', desc: 'Moving charges, Biot-Savart, Ampere\'s law, magnetic force.', marks: '~10 marks', gradient: 'linear-gradient(135deg, #FF4D88, #7B2FFF)' },
+  { icon: '🔁', name: 'Electromagnetic Induction', desc: 'Faraday\'s law, Lenz\'s law, self & mutual inductance ke numericals.', marks: '~8 marks', gradient: 'linear-gradient(135deg, #FFD700, #FF6B35)' },
+  { icon: '🌈', name: 'Optics', desc: 'Ray optics, wave optics, interference, diffraction — full pakka karo!', marks: '~14 marks', gradient: 'linear-gradient(135deg, #00F5FF, #FF4D88)' },
+  { icon: '⚛️', name: 'Modern Physics', desc: 'Photoelectric effect, atoms, nuclei, semiconductors.', marks: '~16 marks', gradient: 'linear-gradient(135deg, #7B2FFF, #00F5FF)' },
+  { icon: '📡', name: 'Alternating Current', desc: 'LCR circuit, resonance, power, transformers.', marks: '~8 marks', gradient: 'linear-gradient(135deg, #FF6B35, #FF4D88)' },
+];
+
+const tg = document.getElementById('topicsGrid');
+topics.forEach((t, i) => {
+  const card = document.createElement('div');
+  card.className = 'topic-card';
+  card.style.transitionDelay = `${i * 0.1}s`;
+  card.style.setProperty('--gradient', t.gradient);
+  card.innerHTML = `<div class="topic-icon">${t.icon}</div><div class="topic-name">${t.name}</div><div class="topic-desc">${t.desc}</div><span class="topic-marks">${t.marks}</span>`;
+  tg.appendChild(card);
+});
+
+// ---- Tips ----
+const tips = [
+  { text: '<strong>Pehle easy questions karo</strong> — section A (MCQ) mein time waste mat karo. Ek question pe 2 min se zyada nahi.' },
+  { text: '<strong>Diagrams banao!</strong> Har question mein clean diagram se 1-2 extra marks milte hain. Ray diagrams, circuit diagrams — sab.' },
+  { text: '<strong>Units likhna mat bhoolo</strong> — numericals mein unit missing hone se marks katenge. SI units yaad rakho!' },
+  { text: '<strong>Formula pehle likho,</strong> fir values dalo — step-by-step solving se partial marks milte hain even if answer galat ho.' },
+  { text: '<strong>Handwriting clear rakho</strong> — examiner ko padha-likha dikhao. Neat presentation = good impression = extra marks.' },
+  { text: '<strong>Time management:</strong> 3 ghante mein ~35-40 questions. Roughly 5 min per mark ke hisaab se plan karo.' },
+  { text: '<strong>Revision ke liye 15 min bachao</strong> — last mein ek baar sab check karo, especially signs, formulas, numerical answers.' },
+];
+
+const tc = document.getElementById('tipsContainer');
+tips.forEach((tip, i) => {
+  const el = document.createElement('div');
+  el.className = 'tip-item';
+  el.style.transitionDelay = `${i * 0.1}s`;
+  el.innerHTML = `<div class="tip-num">${i + 1}</div><div class="tip-text">${tip.text}</div>`;
+  tc.appendChild(el);
+});
+
+// ---- Formulas ----
+const formulas = [
+  { eq: 'F = kq₁q₂/r²', name: 'Coulomb\'s Law' },
+  { eq: 'V = IR', name: 'Ohm\'s Law' },
+  { eq: 'E = hν', name: 'Photon Energy' },
+  { eq: 'P = V²/R', name: 'Electric Power' },
+  { eq: '1/f = 1/v − 1/u', name: 'Mirror Formula' },
+  { eq: 'λ = h/mv', name: 'de Broglie' },
+  { eq: 'emf = −dΦ/dt', name: 'Faraday\'s Law' },
+  { eq: 'n = c/v', name: 'Refractive Index' },
+  { eq: 'F = qvB sinθ', name: 'Lorentz Force' },
+  { eq: 'E = mc²', name: 'Mass-Energy' },
+];
+
+const fg = document.getElementById('formulaGrid');
+formulas.forEach((f, i) => {
+  const card = document.createElement('div');
+  card.className = 'formula-card';
+  card.style.transitionDelay = `${i * 0.07}s`;
+  card.innerHTML = `<div class="formula-eq">${f.eq}</div><div class="formula-name">${f.name}</div>`;
+  fg.appendChild(card);
+});
+
+// ---- Confetti for surprise section ----
+const confettiColors = ['#FFD700','#FF4D88','#00F5FF','#7B2FFF','#FF6B35','#fff'];
+const burst = document.getElementById('confettiBurst');
+for (let i = 0; i < 60; i++) {
+  const c = document.createElement('div');
+  c.className = 'confetti-piece';
+  c.style.cssText = `left:${Math.random()*100}%;background:${confettiColors[i%confettiColors.length]};--dur:${3+Math.random()*4}s;--delay:${Math.random()*3}s;--drift:${(Math.random()-0.5)*200}px;transform:rotate(${Math.random()*360}deg)`;
+  burst.appendChild(c);
+}
+
+// ---- Intersection Observer ----
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      
+      // Energy bars
+      if (entry.target.id === 'energyBars') {
+        setTimeout(() => { document.getElementById('conf').style.width = '95%'; }, 200);
+        setTimeout(() => { document.getElementById('prep').style.width = '98%'; }, 400);
+        setTimeout(() => { document.getElementById('will').style.width = '100%'; }, 600);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.section-title, .topic-card, .tip-item, .formula-card, #quoteBox, #energyBars, #surpriseContent').forEach(el => {
+  observer.observe(el);
+});
+
+// ---- Fireworks ----
+const canvas = document.getElementById('fireworks-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+let fireworkParticles = [];
+let animating = false;
+
+function launchFireworks() {
+  animating = true;
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => createExplosion(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * 0.6,
+    ), i * 300);
+  }
+  setTimeout(() => {
+    animating = false;
+    fireworkParticles = [];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }, 5000);
+  requestAnimationFrame(animateFireworks);
+}
+
+function createExplosion(x, y) {
+  const colors = ['#FFD700','#FF4D88','#00F5FF','#7B2FFF','#FF6B35','#ffffff'];
+  for (let i = 0; i < 80; i++) {
+    const angle = (i / 80) * Math.PI * 2;
+    const speed = 2 + Math.random() * 5;
+    fireworkParticles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      size: 2 + Math.random() * 3,
+    });
+  }
+}
+
+function animateFireworks() {
+  if (!animating) return;
+  ctx.fillStyle = 'rgba(0,0,0,0.15)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  fireworkParticles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.08;
+    p.alpha -= 0.015;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+  fireworkParticles = fireworkParticles.filter(p => p.alpha > 0);
+  requestAnimationFrame(animateFireworks);
+}
+
+// Auto-trigger fireworks when surprise section enters view
+const surpriseObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !animating) {
+      setTimeout(launchFireworks, 800);
+      surpriseObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+surpriseObserver.observe(document.getElementById('surprise'));
+
+// Hero button — scroll to surprise section + fireworks!
+document.getElementById('heroBtn').addEventListener('click', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById('surprise').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    animating = false;
+    fireworkParticles = [];
+    launchFireworks();
+  }, 700);
+  document.getElementById('surpriseContent').classList.add('visible');
+});
+</script>
+</body>
+</html>
